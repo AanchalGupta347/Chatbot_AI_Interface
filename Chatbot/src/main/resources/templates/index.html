@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Information Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">🤖 Company Chatbot</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h2>Company Information Chatbot</h2>
+                    <p class="mb-0">Get instant information about any company</p>
+                </div>
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="chatbot-icon">🤖</div>
+                    </div>
+
+                    <form id="companyForm">
+                        <div class="mb-4">
+                            <label for="companyUrl" class="form-label">Enter Company Website URL:</label>
+                            <input type="url" class="form-control form-control-lg" id="companyUrl"
+                                   placeholder="https://www.tcs.com" required>
+                            <div class="form-text">
+<!--                                Examples: https://www.tcs.com, https://www.infosys.com, https://www.wipro.com ,https://www.cognizant.com ,https://www.InfoTech.com ,https://www.flipkart.com ,https://www.manras.com-->
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Start Chat 💬
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-4">
+                        <h5>What you can ask:</h5>
+                        <ul class="list-unstyled">
+                            <li>✅ Company information and description</li>
+                            <li>✅ Job opportunities and career details</li>
+                            <li>✅ Company location and headquarters</li>
+                            <li>✅ Industry and business type</li>
+                            <li>✅ Founding year and employee count</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('companyForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const url = document.getElementById('companyUrl').value;
+        if (url) {
+            localStorage.setItem('companyUrl', url);
+            window.location.href = '/chat';
+        }
+    });
+</script>
+</body>
+</html>
